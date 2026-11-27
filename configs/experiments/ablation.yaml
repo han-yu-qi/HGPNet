@@ -1,0 +1,22 @@
+study: ablation
+seeds: [123, 456, 42]
+# Select only the controls you want to rerun; all writes are to a new run root.
+# No historical result, baseline or complete-model checkpoint is reused as a
+# fresh-training result. Remove already completed groups if reusing their evidence.
+groups:
+  - baseline_mse
+  - three_body_nodes_mse
+  - no_bond_context_mse
+  - full_mse
+  - three_body_nodes_l1
+  - no_four_body_l1
+  - no_three_body_l1
+  - no_bond_context_l1
+  - full_l1
+tasks:
+  - task: jarvis_ehull
+    dataset_file: null
+    split_file: null
+# To reproduce formation-energy ablations, use task: jarvis_formation_energy,
+# the formation-energy exact split, and the chosen groups. Never share labels
+# or processed graph files between these two targets.

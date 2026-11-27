@@ -1,0 +1,70 @@
+# One full architecture and L1 objective for all main tasks.
+project: HGPNet
+dataset: dft_3d
+target: formation_energy_peratom
+id_tag: jid
+dataset_file: null
+split_file: null
+expected_dataset_size: 55723
+output_dir: output/formation_energy
+atom_features: cgcnn
+epochs: 500
+batch_size: 64
+learning_rate: 0.001
+weight_decay: 0.0
+optimizer: adamw
+scheduler: onecycle
+warmup_steps: 2000
+criterion: l1
+random_seed: 123
+loader_seed: 123
+split_seed: 123
+train_ratio: 0.8
+val_ratio: 0.1
+test_ratio: 0.1
+device: auto
+num_workers: 0
+preprocess_workers: 0
+normalize: false
+target_transform: identity
+euclidean: false
+cutoff: 4.0
+max_neighbors: 16
+cell_representation: original
+infinite_funcs: [zeta, zeta, exp]
+infinite_params: [0.5, 3.0, 3.0]
+R: 3
+potential_backend: native
+geometry:
+  representation: centered
+  bond_context: true
+  angle_cutoff: 4.0
+  angle_max_neighbors: 8
+  max_triangles_per_atom: 32
+  four_body_cutoff: 4.0
+  four_body_max_neighbors: 6
+  max_four_body_per_atom: 16
+  four_body_selection: polyhedron
+  four_body_planar_fallback: cyclic
+  four_body_diversity: farthest_point
+  cap_policy: include_boundary_shell
+  max_shell_neighbors: 32
+model:
+  name: hgpnet
+  architecture: hgpnet
+  conv_layers: 3
+  fc_features: 256
+  output_dim: 256
+  potentials: [-0.801, -0.074, 0.145]
+  hypergraph: true
+  triplet_channels: 96
+  four_body_channels: 64
+  fourier_frequencies: 8
+  triplet_rbf_bins: 16
+  triplet_rbf_min: 0.0
+  triplet_rbf_max: 4.0
+  hyper_share_layers: false
+  hyper_budget_ratio: 1.0
+  hyper_fusion: normalized_sigmoid
+  transformer: false
+  charge_map: false

@@ -1,0 +1,8 @@
+# Source-only research project; install dependencies using requirements.txt.
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests"]

@@ -1,0 +1,29 @@
+# Fill local dataset and HISTORICAL exact split paths before execution.
+# Paths are absolute or relative to this manifest. No data is downloaded here.
+study: main
+seeds: [123, 456, 42]
+tasks:
+  - task: jarvis_formation_energy
+    dataset_file: null
+    split_file: null
+  - task: jarvis_mbj_bandgap
+    dataset_file: null
+    split_file: null
+  - task: jarvis_ehull
+    dataset_file: null
+    split_file: null
+  - task: jarvis_total_energy
+    dataset_file: null
+    split_file: null
+  - task: mp_formation_energy
+    dataset_file: null
+    split_file: null
+  - task: mp_bandgap
+    dataset_file: null
+    split_file: null
+  - task: mp_bulk_modulus
+    dataset_file: null
+    split_file: null
+  - task: mp_shear_modulus
+    dataset_file: null
+    split_file: null
